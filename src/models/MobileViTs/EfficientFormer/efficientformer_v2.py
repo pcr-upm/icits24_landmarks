@@ -109,7 +109,7 @@ class Attention4D(torch.nn.Module):
                                   nn.Conv2d(self.dh, dim, 1),
                                   nn.BatchNorm2d(dim), )
 
-        points = list(itertools.product(range(self.resolution), range(self.resolution)))
+        points = list(itertools.product(list(range(self.resolution)), list(range(self.resolution))))
         N = len(points)
         attention_offsets = {}
         idxs = []
@@ -239,9 +239,9 @@ class Attention4DDownsample(torch.nn.Module):
             nn.Conv2d(self.dh, self.out_dim, 1),
             nn.BatchNorm2d(self.out_dim), )
 
-        points = list(itertools.product(range(self.resolution), range(self.resolution)))
+        points = list(itertools.product(list(range(self.resolution)), list(range(self.resolution))))
         points_ = list(itertools.product(
-            range(self.resolution2), range(self.resolution2)))
+            list(range(self.resolution2)), list(range(self.resolution2))))
         N = len(points)
         N_ = len(points_)
         attention_offsets = {}
